@@ -7,7 +7,7 @@ $host = $_SERVER['HTTP_HOST'] ?? '127.0.0.1:8000';
 $selfPath = strtok($_SERVER['REQUEST_URI'] ?? '/integration-demo.php', '?') ?: '/integration-demo.php';
 $selfUrl = $scheme . '://' . $host . $selfPath;
 
-$defaultImage = 'https://picsum.photos/900/600';
+$defaultImage = 'https://picsum.photos/seed/unifypaint-demo/900/600';
 $initialImage = isset($_GET['resultImageUrl']) && is_string($_GET['resultImageUrl']) && $_GET['resultImageUrl'] !== ''
     ? $_GET['resultImageUrl']
     : $defaultImage;
@@ -206,7 +206,9 @@ function h(string $value): string
         const u = new URL('/', window.location.origin);
         u.searchParams.set('sourceApp', 'integration-demo');
         u.searchParams.set('editSessionId', sessionId);
-        u.searchParams.set('imageUrl', previewImage.src);
+        // currentSrc gives the actual image currently rendered by the browser.
+        const editingImageUrl = previewImage.currentSrc || previewImage.src;
+        u.searchParams.set('imageUrl', editingImageUrl);
         u.searchParams.set('returnUrl', window.location.origin + window.location.pathname);
         u.searchParams.set('format', 'png');
         u.searchParams.set('authToken', 'demo-token');
