@@ -1,0 +1,9 @@
+# Runtime artifacts
+storage/exports/
+storage/uploads/
+
+# Local tool binaries
+tools/
+
+# macOS
+.DS_Store
